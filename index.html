@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InciTec · Iniciar sesión</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <main class="center-screen">
+    <div class="login-card">
+      <img src="./assets/InciTec_Logo.png" alt="Logo InciTec" width="56" height="56" style="margin-bottom:12px;" />
+      <h1 style="color:var(--blue-900); font-size:24px; margin-bottom:4px;">Accede a InciTec</h1>
+      <p style="color:var(--gray-500); font-size:13px; margin-bottom:22px;">
+        Gestión de incidencias · Centro Luis Suñer
+      </p>
+
+      <!-- Formulario con validación -->
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" type="email" class="input" placeholder="nombre@centro.es" />
+          <div id="email-error" class="error-msg">Usa un correo válido acabado en @centro.es</div>
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" class="input" placeholder="••••••••" />
+          <div id="pass-error" class="error-msg">Introduce tu contraseña</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+      </form>
+
+      <!-- Accesos directos de prueba para el Sprint Base -->
+      <div style="margin-top:22px; padding-top:16px; border-top:1px solid #E3EAF2;">
+        <p style="font-size:11px; color:var(--gray-500); font-weight:700; margin-bottom:8px;">
+          PRUEBA RÁPIDA DE ROLES (SPRINT BASE)
+        </p>
+        <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" onclick="iniciarSesion('Nico Talens', 'nico@centro.es', 'profesor')">
+            Profesor
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="iniciarSesion('David De la Osa', 'david@centro.es', 'tecnico')">
+            Técnico
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="iniciarSesion('Matias Lescano', 'matias@centro.es', 'admin')">
+            Admin
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/auth.js"></script>
+  <script>
+    // Escuchamos cuando el usuario pulsa "Entrar" en el formulario
+    const formulario = document.getElementById('login-form');
+
+    formulario.addEventListener('submit', function (evento) {
+      // preventDefault evita que el formulario recargue la página por defecto
+      evento.preventDefault();
+
+      const inputEmail = document.getElementById('email');
+      const inputPass = document.getElementById('password');
+      const errEmail = document.getElementById('email-error');
+      const errPass = document.getElementById('pass-error');
+
+      let hayError = false;
+
+      // Validar que acabe en @centro.es
+      if (!inputEmail.value.trim().endsWith('@centro.es')) {
+        inputEmail.classList.add('error');
+        errEmail.style.display = 'block';
+        hayError = true;
+      } else {
+        inputEmail.classList.remove('error');
+        errEmail.style.display = 'none';
+      }
+
+      // Validar que la contraseña no esté vacía
+      if (inputPass.value.trim() === '') {
+        inputPass.classList.add('error');
+        errPass.style.display = 'block';
+        hayError = true;
+      } else {
+        inputPass.classList.remove('error');
+        errPass.style.display = 'none';
+      }
+
+      // Si todo está bien, entramos (ejemplo: rol profesor)
+      if (!hayError) {
+        const nombre = inputEmail.value.split('@')[0];
+        iniciarSesion(nombre, inputEmail.value.trim(), 'profesor');
+      }
+    });
+  </script>
+</body>
+</html>
